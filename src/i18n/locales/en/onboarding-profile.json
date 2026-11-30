@@ -1,0 +1,16 @@
+{
+  "name": {
+    "cannotRemove": "A saved organization name can't be removed. Type the name you want to use instead.",
+    "label": "Organization name",
+    "placeholder": "Sampleco Ltd",
+    "reserved": "That name is reserved. Please choose another one."
+  },
+  "step": "Profile",
+  "subtitle": "Tell us who you are. You can change this later in Settings.",
+  "title": "Your organization",
+  "website": {
+    "invalid": "Enter a website address, such as example.com.",
+    "label": "Website",
+    "placeholder": "example.com"
+  }
+}

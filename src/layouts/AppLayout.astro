@@ -1,0 +1,104 @@
+---
+import { ClientRouter } from 'astro:transitions'
+import { AppHeader } from 'components/app-shell/AppHeader'
+import { AuthGuard } from 'components/app-shell/AuthGuard'
+import { BottomTabBar } from 'components/app-shell/BottomTabBar'
+import { NoOrganizationNotice } from 'components/app-shell/NoOrganizationNotice'
+import { Sidebar } from 'components/app-shell/Sidebar'
+import { SuspendedNotice } from 'components/app-shell/SuspendedNotice'
+import ThemeScript from 'components/preferences/ThemeScript.astro'
+import Seo from 'components/site/Seo.astro'
+import { SkipToContent } from 'components/site/SkipToContent'
+import Skeleton from 'components/ui/Skeleton.astro'
+import 'styles/global.css'
+import outputs from '../../amplify_outputs.json'
+
+interface Props {
+  canonicalPath: string
+  description: string
+  noindex?: boolean
+  title: string
+  // i18n key for the header title, when the page is a shell nav destination. Otherwise `title` renders as given.
+  titleKey?: string
+}
+const { canonicalPath, description, noindex = true, title, titleKey } = Astro.props
+const pathname = Astro.url.pathname
+---
+
+<!doctype html>
+<html lang="en" data-auth="required" data-auth-client={outputs.auth.user_pool_client_id}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="generator" content={Astro.generator}>
+    <ThemeScript />
+    <script is:inline src="/auth-gate.js"></script>
+    <script is:inline src="/locale-init.js"></script>
+    <Seo canonicalPath={canonicalPath} description={description} noindex={noindex} title={title} />
+    <ClientRouter />
+  </head>
+  <body class="bg-background text-foreground min-h-dvh font-sans antialiased">
+    {/* The shell is client-only: each island's fallback reserves its final size, so nothing jumps when it renders. */}
+    <AuthGuard client:only="react" />
+    <SuspendedNotice client:only="react" />
+    <NoOrganizationNotice client:only="react" />
+    <SkipToContent client:only="react" />
+    <div class="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
+      <Sidebar client:only="react" pathname={pathname} transition:persist="app-sidebar">
+        <div
+          slot="fallback"
+          aria-hidden="true"
+          class="border-sidebar-border bg-sidebar sticky top-0 hidden h-dvh flex-col gap-4 border-r px-3 py-5 lg:flex"
+        >
+          <Skeleton class="mb-2 h-5 w-32" />
+          <Skeleton class="h-8 w-full" />
+          <Skeleton class="h-8 w-full" />
+          <Skeleton class="h-8 w-full" />
+          <div class="border-sidebar-border mt-auto flex flex-col gap-2 border-t pt-4">
+            <Skeleton class="h-10 w-full" />
+            <Skeleton class="h-8 w-full" />
+          </div>
+        </div>
+      </Sidebar>
+      <div class="flex min-w-0 flex-col">
+        <AppHeader
+          client:only="react"
+          pathname={pathname}
+          title={title}
+          titleKey={titleKey}
+          transition:persist="app-header"
+        >
+          <div
+            slot="fallback"
+            aria-hidden="true"
+            class="border-border bg-background/90 sticky top-0 z-(--z-sticky) flex h-14 items-center gap-3 border-b px-4 sm:px-6 lg:h-(--header-height) lg:px-8"
+          >
+            <Skeleton class="h-6 max-w-48 flex-1" />
+            <Skeleton class="size-9" />
+            <Skeleton class="size-9" />
+          </div>
+        </AppHeader>
+        <main
+          id="main"
+          class="page-container flex flex-1 flex-col gap-6 pt-3 pb-[calc(env(safe-area-inset-bottom)+6rem)] lg:pt-5 lg:pb-10"
+        >
+          <slot />
+        </main>
+      </div>
+    </div>
+    <BottomTabBar client:only="react" pathname={pathname} transition:persist="app-bottom-tabs">
+      <div
+        slot="fallback"
+        aria-hidden="true"
+        class="border-border bg-background fixed inset-x-0 bottom-0 z-(--z-sticky) flex min-h-16 items-center justify-around border-t px-4 pb-[env(safe-area-inset-bottom)] lg:hidden"
+      >
+        <Skeleton class="h-7 w-14 rounded-full" />
+        <Skeleton class="h-7 w-14 rounded-full" />
+        <Skeleton class="h-7 w-14 rounded-full" />
+        <Skeleton class="h-7 w-14 rounded-full" />
+        <Skeleton class="h-7 w-14 rounded-full" />
+      </div>
+    </BottomTabBar>
+  </body>
+</html>

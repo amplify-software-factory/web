@@ -1,0 +1,5 @@
+# Accepted findings, as `commit:path:rule-id:line`. Betterleaks reads this file automatically.
+#
+# Before adding a line, confirm the value really is not a live credential; a wrong entry here silences the
+# scanner for good. Path-based false positives live in .betterleaks.toml's [allowlist] instead.
+#

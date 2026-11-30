@@ -1,0 +1,22 @@
+---
+import PageHeader from 'components/page/PageHeader.astro'
+import { ROUTE } from 'const/routes'
+import AppLayout from 'layouts/AppLayout.astro'
+---
+
+<AppLayout
+  titleKey="shell.nav.home"
+  title="Home"
+  description="The first page of your product."
+  canonicalPath={ROUTE.HOME}
+>
+  <PageHeader title="Home" subtitle="You are signed in." />
+  <section class="rounded-card border-border bg-card flex flex-col gap-2 border p-6">
+    <h2 class="font-heading text-subheading">Your product's first page goes here</h2>
+    <p class="text-body-sm text-muted-foreground max-w-xl">
+      Replace <code>src/pages/index.astro</code> with your product's home page, and register its
+      other pages in
+      <code>src/config/nav-config.ts</code>.
+    </p>
+  </section>
+</AppLayout>

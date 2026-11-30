@@ -1,0 +1,43 @@
+{
+  "accountFallback": "账户",
+  "back": "后退",
+  "close": "关闭",
+  "currentPage": "当前",
+  "forward": "前进",
+  "groups": {
+    "overview": "概览"
+  },
+  "logOut": "退出登录",
+  "mainNavigation": "主导航",
+  "nav": {
+    "home": "首页",
+    "unread": "（{{count}} 条未读）"
+  },
+  "noOrganization": {
+    "createOrganization": "创建组织",
+    "description": "你的账户目前不属于任何组织。你可以创建自己的组织，或请团队邀请你登录所用的邮箱。",
+    "title": "你目前不在任何组织中"
+  },
+  "notifications": "通知",
+  "notificationsUnread": "通知，{{count}} 条未读",
+  "openProfile": "打开你的个人资料",
+  "pages": "页面",
+  "preferences": "语言与主题",
+  "primaryNavigation": "主要",
+  "profile": "个人资料",
+  "recentPages": "最近访问",
+  "skipToContent": "跳至内容",
+  "suspended": {
+    "description": "{{organization}} 的管理员暂停了你的账户，你暂时无法使用 {{productName}}。请联系管理员重新启用。",
+    "title": "你的访问权限已暂停"
+  },
+  "switchToDarkTheme": "切换到深色主题",
+  "switchToLightTheme": "切换到浅色主题",
+  "tabs": {
+    "home": "首页",
+    "more": "更多",
+    "notifications": "通知",
+    "settings": "设置"
+  },
+  "toggleGroup": "展开或收起{{group}}"
+}

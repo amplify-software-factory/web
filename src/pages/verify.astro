@@ -1,0 +1,18 @@
+---
+import FormSkeleton from 'components/feedback/FormSkeleton.astro'
+import { ROUTE } from 'const/routes'
+import { ConfirmSignUpForm } from 'features/auth/components/ConfirmSignUpForm'
+import AuthSplitLayout from 'layouts/AuthSplitLayout.astro'
+---
+
+<AuthSplitLayout
+  canonicalPath={ROUTE.VERIFY}
+  description="Enter the code we emailed to finish signing up."
+  title="Verify your email"
+>
+  <ConfirmSignUpForm client:only="react">
+    <div slot="fallback">
+      <FormSkeleton fields={1} />
+    </div>
+  </ConfirmSignUpForm>
+</AuthSplitLayout>

@@ -1,0 +1,181 @@
+/* Reserves N lines of the element's own line height (`min-h-lines-2`), so copy that wraps differently per
+   locale does not move what sits below it when the language switches. */
+@utility min-h-lines-* {
+  min-height: calc(--value(integer) * 1lh);
+}
+
+/* Faint dot grid, shared by the auth backdrop and the sign-in showcase. */
+@utility bg-dot-grid {
+  background-image: radial-gradient(var(--color-backdrop-dot) 1px, transparent 1px);
+  background-size: 1.375rem 1.375rem;
+}
+
+/* The one focus treatment (DESIGN.md: Focus): the designer's 2px solid `--ring` outline, 2px off the edge, on
+   keyboard focus only. An outline follows the element's own radius, so a pill stays a pill.
+   One name so a control cannot drift to a different width or colour. */
+@utility focus-ring {
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
+}
+
+/* The only page container (DESIGN.md: Layout): every page, tab and section. */
+@utility page-container {
+  @apply mx-auto w-full max-w-page px-3 lg:px-5;
+}
+
+/* Safe-area insets for the notch and home indicator, and room above the bottom tab bar on phones. */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility pb-tabbar {
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+}
+
+/* A pill or tab group that swipes sideways below `lg` instead of wrapping. No scrollbar, snaps to items. */
+@utility swipe-strip {
+  @media (max-width: 1023px) {
+    display: flex;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    & > * {
+      flex-shrink: 0;
+      white-space: nowrap;
+      scroll-snap-align: start;
+    }
+  }
+}
+
+@utility scrollbar-hide {
+  /* Scroll indicators are off by default (frontend §3.5, web §9). Apply to a scrollable container;
+     re-enable only where the scrollbar is the affordance. */
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* The `Loading` component's three dots, lighting up one after another. In CSS, not an inline `style`, because
+   the CSP drops `style=""` attributes. Frozen under `prefers-reduced-motion` by the base rule above. */
+@keyframes loading-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.2;
+  }
+
+  30% {
+    opacity: 1;
+  }
+}
+
+@utility loading-dot {
+  animation: loading-dot 1.4s infinite ease-in-out;
+
+  &:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  &:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+}
+
+@utility prose-post {
+  /* Typography for a rendered post body and its preview. A utility rather than Tailwind's typography plugin:
+     the set of tags `utils/posts/renderPostBody.ts` emits is closed, so the selectors needed here are too. */
+  line-height: 1.7;
+
+  & > * + * {
+    margin-top: --spacing(4);
+  }
+
+  & ul,
+  & ol {
+    padding-inline-start: --spacing(5);
+  }
+
+  & ul {
+    list-style-type: disc;
+  }
+
+  & ol {
+    list-style-type: decimal;
+  }
+
+  & li::marker {
+    font-weight: 700;
+    color: var(--foreground);
+  }
+
+  & li + li {
+    margin-top: --spacing(1);
+  }
+
+  & code {
+    border-radius: var(--radius-sm);
+    background-color: var(--muted);
+    padding: --spacing(0.5) --spacing(1);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: var(--text-code);
+  }
+
+  /* A code block scrolls rather than wraps. The scrollbar is hidden per frontend §3.5. */
+  & pre {
+    overflow-x: auto;
+    border-radius: var(--radius-lg);
+    background-color: var(--muted);
+    padding: --spacing(3) --spacing(4);
+    scrollbar-width: none;
+  }
+
+  & pre::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Inside a block the background and padding belong to the `pre`, not to each token. */
+  & pre code {
+    background-color: transparent;
+    padding: 0;
+    font-size: 0.8125rem;
+  }
+
+  /* An in-body image: a centred card, capped well under the prose width. */
+  & figure {
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  & figure img {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    width: auto;
+    max-width: min(100%, 32rem);
+    max-height: 24rem;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-in;
+  }
+
+  & figure figcaption {
+    margin-top: --spacing(2);
+    max-width: 32rem;
+    color: var(--muted-foreground);
+    font-size: var(--text-caption, 0.75rem);
+    line-height: 1.5;
+  }
+}

@@ -1,0 +1,11 @@
+---
+import { SKELETON_CLASS } from 'components/ui/skeletonClass'
+
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+<div class:list={[SKELETON_CLASS, className]} aria-hidden="true"></div>

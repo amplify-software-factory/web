@@ -1,0 +1,15 @@
+---
+import { SETTINGS_PAGES } from 'features/settings/utils/settingsPages'
+import SettingsLayout from 'layouts/SettingsLayout.astro'
+
+export function getStaticPaths() {
+  return SETTINGS_PAGES.map((page) => ({
+    params: { page: page.href.split('/').pop() },
+    props: { href: page.href },
+  }))
+}
+
+const { href } = Astro.props
+---
+
+<SettingsLayout href={href} />

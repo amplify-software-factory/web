@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/* Type (DESIGN.md: Typography). Inter carries UI and body text, Inter Tight headings and figures, and
+   JetBrains Mono measurement and code. Each family is a self-hosted variable file, so one file covers every
+   weight. Noto Sans SC carries Simplified Chinese; its package splits the font by unicode-range, so a page
+   downloads only the slices for the characters it shows. */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/noto-sans-sc";
+@import "./tokens.css";
+@import "./base.css";
+@import "./motion.css";
+@import "./utilities.css";

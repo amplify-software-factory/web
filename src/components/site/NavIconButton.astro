@@ -1,0 +1,76 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+interface Props extends Omit<HTMLAttributes<'button'>, 'aria-label' | 'class' | 'type'> {
+  'aria-label': string
+  count?: number
+  current?: boolean
+  from?: 'sm'
+  href?: string
+}
+
+const { 'aria-label': label, current = false, count, from, href, ...rest } = Astro.props
+
+const BASE =
+  'relative touch-manipulation items-center justify-center rounded-lg border border-input bg-card text-muted-foreground transition-colors hover:text-foreground focus-ring active:brightness-95'
+const VISIBILITY = from === 'sm' ? 'hidden size-9 sm:flex' : 'flex size-11 sm:size-9'
+const ariaCurrent = current ? 'page' : undefined
+---
+
+{href ? (
+  <a
+    href={href}
+    aria-label={label}
+    aria-current={ariaCurrent}
+    class:list={[BASE, VISIBILITY]}
+    {...rest}
+  >
+    <slot />
+    {count ? (
+      <span
+        aria-hidden="true"
+        class="nav-badge bg-link text-badge text-link-foreground absolute -top-1 -right-1 flex min-w-4 items-center justify-center rounded-full px-1 leading-4 tabular-nums"
+      >
+        {count}
+      </span>
+    ) : null}
+    {Astro.slots.has('badge') ? <slot name="badge" /> : null}
+  </a>
+) : (
+  <button
+    type="button"
+    aria-label={label}
+    aria-current={ariaCurrent}
+    class:list={[BASE, VISIBILITY]}
+    {...rest}
+  >
+    <slot />
+    {count ? (
+      <span
+        aria-hidden="true"
+        class="nav-badge bg-link text-badge text-link-foreground absolute -top-1 -right-1 flex min-w-4 items-center justify-center rounded-full px-1 leading-4 tabular-nums"
+      >
+        {count}
+      </span>
+    ) : null}
+    {Astro.slots.has('badge') ? <slot name="badge" /> : null}
+  </button>
+)}
+
+<style>
+@keyframes nav-badge-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+.nav-badge {
+  transform-origin: center;
+  animation: nav-badge-arrive 0.26s var(--ease-emphasized);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-badge {
+    animation: none;
+  }
+}
+</style>

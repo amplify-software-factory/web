@@ -1,0 +1,17 @@
+{
+  "cancel": "Cancel",
+  "fieldInvalid": "Please check this field",
+  "hidePassword": "Hide password",
+  "language": {
+    "en": "English",
+    "switch": "Switch language",
+    "zhCN": "简体中文"
+  },
+  "loading": "One moment, working",
+  "optional": "optional",
+  "placeholder": {
+    "building": "We are building this. It will appear here soon."
+  },
+  "retry": "Try again",
+  "showPassword": "Show password"
+}

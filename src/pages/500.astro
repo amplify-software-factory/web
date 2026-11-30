@@ -1,0 +1,50 @@
+---
+import { projectConfig } from 'config/project-config'
+import { ROUTE } from 'const/routes'
+// WARNING: deliberately does not use `BaseLayout.astro`, and reads nothing. This page renders *because* something
+// already failed — if it depended on the layout, on env, or on a backend read, the failure that brought us
+// here could break the page meant to report it. Inline styles for the same reason: no stylesheet pipeline to
+// go wrong.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Something went wrong — {projectConfig.displayName}</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+    body {
+      margin: 0;
+      padding: 4rem 1.5rem;
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+      color: #2b2320;
+      background: #fdfcfa;
+    }
+    main {
+      max-width: 34rem;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: 1.5rem;
+    }
+    p {
+      margin: 0 0 1rem;
+      color: #6b5f59;
+    }
+    a {
+      color: inherit;
+    }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Something went wrong</h1>
+      <p>The problem is on our side, and it has been logged. Trying again often works.</p>
+      <p><a href={ROUTE.HOME}>Back to the start</a></p>
+    </main>
+  </body>
+</html>

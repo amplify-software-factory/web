@@ -1,0 +1,28 @@
+# A fast local net, not the gate: CI (amplify.yml) is authoritative (universal §13.6).
+#
+# Install: `pnpm install` runs it via the `prepare` script. Manually: `pnpm exec lefthook install`.
+# Prerequisite: betterleaks on PATH (`brew install betterleaks`).
+pre-commit:
+  parallel: true
+  jobs:
+    # `--write` applies Biome's safe fixes and `stage_fixed` re-stages them; only what it cannot fix fails.
+    - name: biome
+      glob: "*.{astro,cjs,css,cts,js,json,jsonc,jsx,mjs,mts,ts,tsx}"
+      run: pnpm exec biome check --write --error-on-warnings --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      stage_fixed: true
+    - name: secrets
+      run: betterleaks git --staged --config .betterleaks.toml --no-banner --redact
+pre-push:
+  parallel: true
+  jobs:
+    # Whole project: a type error usually surfaces in the file depending on the edit, not the edited one.
+    - name: typecheck
+      run: pnpm typecheck
+    # Repo-wide: a rule reading the importing file is invisible when only the edited file is linted.
+    - name: lint
+      run: pnpm lint
+    # Unused files, exports and dependencies: knip reads the whole import graph, so it runs repo-wide.
+    - name: unused
+      run: pnpm exec knip
+    - name: test
+      run: pnpm test

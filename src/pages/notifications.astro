@@ -1,0 +1,38 @@
+---
+import PageHeader from 'components/page/PageHeader.astro'
+import { ROUTE } from 'const/routes'
+import NotificationRow from 'features/notifications/components/NotificationRow.astro'
+import {
+  NOTIFICATION_PREVIEWS,
+  NOTIFICATIONS_COPY,
+} from 'features/notifications/utils/notificationPreviewFixtures'
+import AppLayout from 'layouts/AppLayout.astro'
+
+const unreadCount = NOTIFICATION_PREVIEWS.filter((item) => !item.read).length
+---
+
+<AppLayout
+  title={NOTIFICATIONS_COPY.title}
+  description={NOTIFICATIONS_COPY.description}
+  canonicalPath={ROUTE.NOTIFICATIONS}
+>
+  <PageHeader
+    title={NOTIFICATIONS_COPY.title}
+    subtitle={`${NOTIFICATIONS_COPY.subtitle} · ${unreadCount} unread`}
+  />
+
+  {NOTIFICATION_PREVIEWS.length > 0 ? (
+    <ul class="flex flex-col gap-2">
+      {NOTIFICATION_PREVIEWS.map((item) => (
+        <NotificationRow item={item} unreadLabel={NOTIFICATIONS_COPY.unreadLabel} />
+      ))}
+    </ul>
+  ) : (
+    <section class="border-border flex flex-col items-center gap-2 rounded-xl border px-6 py-12 text-center">
+      <h2 class="font-heading text-subheading">{NOTIFICATIONS_COPY.emptyTitle}</h2>
+      <p class="text-body-sm text-muted-foreground max-w-md">
+        {NOTIFICATIONS_COPY.emptyDescription}
+      </p>
+    </section>
+  )}
+</AppLayout>

@@ -1,0 +1,10 @@
+<script is:inline src="/theme-init.js"></script>
+
+<script>
+import { applyTheme, readStoredTheme } from 'services/theme-preference'
+
+// ClientRouter copies <html> attributes from the incoming document, which drops the class.
+document.addEventListener('astro:before-swap', (event) => {
+  applyTheme(event.newDocument.documentElement, readStoredTheme())
+})
+</script>

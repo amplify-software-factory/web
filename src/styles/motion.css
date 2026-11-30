@@ -1,0 +1,21 @@
+@keyframes blob-drift {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(28deg) scale(1.09);
+  }
+  50% {
+    transform: rotate(6deg) scale(0.96);
+  }
+  75% {
+    transform: rotate(-24deg) scale(1.06);
+  }
+}
+@utility blob-drift {
+  animation: blob-drift 4.6s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

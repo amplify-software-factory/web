@@ -1,0 +1,21 @@
+---
+import Skeleton from 'components/ui/Skeleton.astro'
+
+interface Props {
+  // Number of labelled inputs the form renders. Sized to match Input (label line, h-10 field).
+  fields: number
+}
+
+const { fields } = Astro.props
+const fieldIndexes = Array.from({ length: fields }, (_, index) => index)
+---
+
+<div aria-hidden="true" class="flex flex-col gap-4">
+  {fieldIndexes.map(() => (
+    <div class="flex flex-col gap-2">
+      <Skeleton class="h-4 w-20" />
+      <Skeleton class="h-10 w-full" />
+    </div>
+  ))}
+  <Skeleton class="h-10 w-full" />
+</div>

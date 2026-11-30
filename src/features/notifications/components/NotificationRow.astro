@@ -1,0 +1,68 @@
+---
+import {
+  NOTIFICATION_KIND_LABEL,
+  type NotificationPreview,
+} from 'features/notifications/utils/notificationPreviewFixtures'
+import type { LucideIcon } from 'lucide-react'
+import { Bot, ClipboardCheck, ListTodo, Mail, MessageCircle } from 'lucide-react'
+import { formatRelativeTime } from 'utils/format/formatRelativeTime'
+
+interface Props {
+  item: NotificationPreview
+  unreadLabel: string
+}
+
+const { item, unreadLabel } = Astro.props
+
+const KIND_ICON: Record<NotificationPreview['kind'], LucideIcon> = {
+  agentRun: Bot,
+  approval: ClipboardCheck,
+  assigned: ListTodo,
+  digest: Mail,
+  inquiry: MessageCircle,
+}
+
+const Icon = KIND_ICON[item.kind]
+---
+
+<li>
+  <a
+    href={item.href}
+    class:list={[
+      'focus-ring hover:bg-accent flex items-start gap-3 rounded-lg border px-4 py-3 transition-colors',
+      item.read ? 'border-border bg-card' : 'border-primary/40 bg-primary/10',
+    ]}
+  >
+    <span
+      class:list={[
+        'mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full',
+        item.read ? 'bg-muted text-muted-foreground' : 'bg-primary text-primary-foreground',
+      ]}
+    >
+      <Icon className="size-4" aria-hidden="true" />
+    </span>
+    <span class="flex min-w-0 flex-1 flex-col gap-1">
+      <span class="text-caption text-muted-foreground flex items-center gap-2">
+        {NOTIFICATION_KIND_LABEL[item.kind]}
+        <span class="truncate">· {item.subject}</span>
+      </span>
+      <span
+        class:list={[
+          'text-body-sm',
+          item.read ? 'text-muted-foreground' : 'text-foreground font-medium',
+        ]}
+      >
+        {item.title}
+      </span>
+      <time class="text-caption text-muted-foreground tabular-nums" datetime={item.createdAt}>
+        {formatRelativeTime(item.createdAt)}
+      </time>
+    </span>
+    {item.read ? null : (
+      <span class="text-caption text-link mt-2 flex shrink-0 items-center gap-1.5">
+        <span class="bg-link size-2 rounded-full" aria-hidden="true"></span>
+        <span class="sr-only">{unreadLabel}</span>
+      </span>
+    )}
+  </a>
+</li>

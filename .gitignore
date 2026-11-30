@@ -1,0 +1,36 @@
+# OSX
+.DS_Store
+# editors
+.idea/
+# node.js
+node_modules/
+pnpm-debug.log
+# pnpm's content-addressable store, kept in-tree in CI so amplify.yml can cache it
+.pnpm-store/
+# build output: Astro's dist/ and the Amplify Hosting bundle (Biome would otherwise lint a bundled server)
+dist/
+.amplify-hosting/
+# Astro's generated types and content cache
+.astro/
+# Backend config and schema types, pulled from platform-config by `pnpm config:pull`; never committed (frontend §6.5)
+amplify_outputs*
+amplifyconfiguration*
+api-errors.json
+src/schema-types/
+# testing
+/coverage
+# Playwright: saved test sessions (credentials-derived), run output and reports.
+/e2e/.auth/
+/test-results/
+/playwright-report/
+# Environment: real values are per-developer
+.env
+.env.local
+.env.*.local
+.env.production
+# Git worktrees: parallel checkouts of other branches, not source.
+.worktrees/
+# Agent artifacts: working output, not source.
+semantic-review/
+.agents/
+.kiro/checks-enabled

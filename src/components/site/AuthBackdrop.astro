@@ -1,0 +1,25 @@
+---
+// Decorative page backdrop for auth screens, shown from `lg` up, where the page sits in a framed card:
+// a faint drifting dot grid, three wide soft glows (brand top-left and bottom-right, positive low centre) and
+// a light band sweeping across. Below `lg` the card fills the screen, so nothing here would show. Fills the
+// nearest positioned ancestor; content sits above it. Motion is frozen by the global reduced-motion rule.
+---
+
+<div
+  aria-hidden="true"
+  class="bg-background pointer-events-none absolute inset-0 hidden overflow-hidden lg:block"
+>
+  <div class="animate-dot-drift bg-dot-grid absolute -inset-11"></div>
+  <div
+    class="animate-aurora-a bg-brand blur-glow absolute -top-[20%] -left-[10%] size-[60vh] rounded-full opacity-25"
+  ></div>
+  <div
+    class="animate-aurora-b bg-brand blur-glow absolute -right-[5%] -bottom-[25%] size-[70vh] rounded-full opacity-30"
+  ></div>
+  <div
+    class="animate-aurora-c bg-positive blur-glow absolute bottom-[5%] left-[30%] size-[40vh] rounded-full opacity-10"
+  ></div>
+  <div
+    class="animate-sweep absolute inset-0 bg-linear-[105deg,transparent_35%,var(--color-brand-glint)_50%,transparent_65%]"
+  ></div>
+</div>

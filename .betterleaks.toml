@@ -1,0 +1,46 @@
+# betterleaks config. Extends the built-in ruleset with our own credential formats, so a key committed here is
+# caught by the pre-commit hook (lefthook.yml) and CI (amplify.yml). Keep it in step with the backend's copy.
+#
+# WARNING: **`useDefault = true` keeps the built-in rules and prefilter.** Never add a top-level `prefilter`
+# here; with `useDefault` the default prefilter silently replaces it (universal §13.5).
+title = "web"
+
+[extend]
+useDefault = true
+
+# Add one [[rules]] block per credential format this product mints, so a finding names which.
+
+# Accepted findings by path (line fingerprints drift on every edit). Each path is non-secret by construction, and
+# the rules above still scan it, so a real key dropped into one is still caught.
+[allowlist]
+description = "Known non-secrets: generic-password on UI copy, fixtures and docs"
+regexTarget = "match"
+paths = [
+  # i18n UI strings: "New password", "Hide password", "Show password" — labels, not credentials.
+  '''src/i18n/en\.ts''',
+  # Locale files split from en.ts: UI labels such as "Change password" under keys named password.
+  '''src/i18n/locales/[^/]+/[^/]+\.json''',
+  # The same file before it moved; the CI scan reads full history.
+  '''src/config/locales/en\.ts''',
+  # Auth-schema test fixtures: 'password1', 'short', 'whatever' — sign-up/sign-in test data.
+  '''src/features/auth/schemas/__tests__/authSchemas\.test\.ts''',
+  # The same fixtures before they moved; the CI scan reads full history.
+  '''src/features/auth/utils/__tests__/authSchemas\.test\.ts''',
+  # Auth-schema test fixtures, one file per schema (split from authSchemas.test.ts): the same placeholder passwords.
+  '''src/features/auth/utils/__tests__/[^/]+Schema\.test\.ts''',
+  # Change-password test fixtures: 'whatever', 'short', 'password1' — placeholder values, not credentials.
+  '''src/features/settings/utils/__tests__/changePasswordSchema\.test\.ts''',
+  # The autoComplete="current-password" HTML token before the form moved; the CI scan reads full history.
+  '''src/features/auth/components/AuthForm\.tsx''',
+  # Auth hook test fixtures: a placeholder password for a fake account (a@b.com), same as the auth schema fixtures.
+  '''src/features/auth/hooks/__tests__/useSignIn\.test\.ts''',
+  '''src/features/auth/hooks/__tests__/useSignUp\.test\.ts''',
+  # i18n key names such as INVALID_PASSWORD -> 'auth.errors.invalidPassword': keys, not credentials.
+  '''src/features/auth/utils/authErrorKeys\.ts''',
+  # Auth error copy keys (INVALID_PASSWORD -> 'auth.errors.invalidPassword'): i18n key names, not credentials.
+  '''src/const/auth-error-keys\.ts''',
+  # Vendored modern-web-guidance doc: SubtleCrypto.supports('encapsulateKey', 'REDACTED', …) is a literal placeholder in an API example.
+  '''\.kiro/skills/modern-web-guidance/guides/security/client-side-encryption\.md''',
+  # Route constants: FORGOT_PASSWORD, RESET_PASSWORD, SETTINGS_PASSWORD map to page paths, not credentials.
+  '''src/const/routes\.ts''',
+]

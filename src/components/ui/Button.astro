@@ -1,0 +1,39 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { buttonVariants } from 'components/ui/buttonVariants'
+import { cn } from 'utils/styles/cn'
+
+type Variant = 'default' | 'outline' | 'secondary' | 'destructive' | 'ghost' | 'link'
+type Size = 'default' | 'sm' | 'icon' | 'icon-sm'
+
+interface Props extends HTMLAttributes<'a'>, HTMLAttributes<'button'> {
+  class?: string
+  href?: string
+  size?: Size
+  type?: 'button' | 'submit' | 'reset'
+  variant?: Variant
+}
+
+const {
+  class: className,
+  href,
+  size = 'default',
+  type = 'button',
+  variant = 'default',
+  ...rest
+} = Astro.props
+
+const classes = cn(buttonVariants({ size, variant }), className)
+---
+
+{href ? (
+  <a href={href} class:list={classes} data-variant={variant} data-size={size} {...rest}>
+    {Astro.slots.has('icon') ? <slot name="icon" /> : null}
+    <slot />
+  </a>
+) : (
+  <button type={type} class:list={classes} data-variant={variant} data-size={size} {...rest}>
+    {Astro.slots.has('icon') ? <slot name="icon" /> : null}
+    <slot />
+  </button>
+)}

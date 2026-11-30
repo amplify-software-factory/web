@@ -1,0 +1,32 @@
+---
+import Button from 'components/ui/Button.astro'
+
+interface PageAction {
+  href?: string
+  label: string
+  variant?: 'default' | 'destructive' | 'outline' | 'secondary'
+}
+
+interface Props {
+  actions?: PageAction[]
+  subtitle?: string
+  title: string
+}
+
+const { actions = [], subtitle, title } = Astro.props
+---
+
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div class="min-w-0">
+    <h1 class="font-heading text-title">{title}</h1>
+    {subtitle ? <p class="text-body-sm text-muted-foreground mt-1">{subtitle}</p> : null}
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <slot name="actions" />
+    {actions.map((action) => (
+      <Button href={action.href} variant={action.variant ?? 'default'}>
+        {action.label}
+      </Button>
+    ))}
+  </div>
+</div>

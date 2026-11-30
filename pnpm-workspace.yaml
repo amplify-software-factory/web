@@ -1,0 +1,13 @@
+# Settings live here, not in `.npmrc` (auth and registry only). No `nodeLinker`: strict `isolated`, so a package
+# imports only what it declares; `hoisted` is app's React Native constraint, not house style.
+# Build scripts are blocked unless listed: esbuild and sharp fetch platform binaries, lefthook links its own.
+allowBuilds:
+  esbuild: true
+  lefthook: true
+  sharp: true
+# Declared explicitly so `minimumReleaseAgeStrict` is on: a version under 24 hours old fails the install.
+minimumReleaseAge: 1440
+# @astrojs/check's astro2tsx pins @emnapi/core 1.11.3, but a peer range lets pnpm pick the runtime 2.0.0-beta.2;
+# the mismatch makes `astro check` crash on load. Remove once @astrojs/check resolves cleanly without it.
+overrides:
+  "@emnapi/runtime": 1.11.3

@@ -1,0 +1,47 @@
+version: 1
+# The branch is the environment: main or prod (backend repo: docs/deployment/README.md). The console holds one
+# secret, GITHUB_TOKEN (read access to platform-config); everything else derives from $AWS_BRANCH here.
+frontend:
+  phases:
+    preBuild:
+      commands:
+        # Reads .nvmrc; install is a no-op when the build image already has that major.
+        - nvm install
+        # betterleaks is not in the build image. Pinned to the version developers run through Lefthook.
+        - |
+          BETTERLEAKS_VERSION=1.10.1
+          curl -sSL "https://github.com/betterleaks/betterleaks/releases/download/v${BETTERLEAKS_VERSION}/betterleaks_${BETTERLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz -C /tmp betterleaks
+          sudo mv /tmp/betterleaks /usr/local/bin/betterleaks
+          betterleaks version
+        # Corepack resolves pnpm from `packageManager`, so CI never drifts from the developer's version.
+        - corepack enable pnpm
+        - |
+          case "$AWS_BRANCH" in
+            main | prod) echo "Branch $AWS_BRANCH → environment $AWS_BRANCH" ;;
+            *) echo "❌ Branch '$AWS_BRANCH' is not an environment; only main and prod deploy (backend repo: docs/deployment/README.md)."; exit 1 ;;
+          esac
+        # Before install: a checkout does not compile without the pulled config (frontend §6.5).
+        - ./scripts/config/config-pull.sh "$AWS_BRANCH"
+        # --store-dir keeps the store inside the workspace so the cache block can persist it.
+        - pnpm install --frozen-lockfile --store-dir .pnpm-store
+    build:
+      commands:
+        # astro.config.mjs throws without it; the guard above leaves only main and prod.
+        - export PUBLIC_SITE_URL="$([ "$AWS_BRANCH" = prod ] && echo https://example.com || echo https://main.example.com)"
+        - 'echo "PUBLIC_SITE_URL=$PUBLIC_SITE_URL"'
+        # Quality gates, fastest first. This file is web's only CI.
+        - pnpm lint
+        - pnpm exec knip
+        # Full-history scan: catches what bypassed the staged-file scan (--no-verify, web-UI edits).
+        - betterleaks git --config .betterleaks.toml --no-banner --redact --verbose
+        - pnpm typecheck
+        - pnpm test
+        - pnpm build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - "**/*"
+  cache:
+    paths:
+      # The store only: a cached node_modules loses its symlinks; a cached .astro deploys stale content.
+      - .pnpm-store/**/*

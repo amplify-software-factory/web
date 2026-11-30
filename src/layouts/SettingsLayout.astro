@@ -1,0 +1,23 @@
+---
+import Skeleton from 'components/ui/Skeleton.astro'
+import { SettingsShell } from 'features/settings/components/SettingsShell'
+import { findSettingsPage } from 'features/settings/utils/settingsPages'
+import AppLayout from 'layouts/AppLayout.astro'
+
+interface Props {
+  href: string
+}
+const { href } = Astro.props
+const page = findSettingsPage(href)
+if (!page) {
+  throw new Error(`Unknown settings page: ${href}. Add it to SETTINGS_PAGES.`)
+}
+---
+
+<AppLayout canonicalPath={href} description={page.name} title={page.name} titleKey={page.labelKey}>
+  <SettingsShell client:only="react" href={href}>
+    <div slot="fallback">
+      <Skeleton class="h-96 w-full" />
+    </div>
+  </SettingsShell>
+</AppLayout>

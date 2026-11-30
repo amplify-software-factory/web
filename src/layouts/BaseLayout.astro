@@ -1,0 +1,129 @@
+---
+import { ClientRouter } from 'astro:transitions'
+import ThemeScript from 'components/preferences/ThemeScript.astro'
+import Seo from 'components/site/Seo.astro'
+import SiteFooter from 'components/site/SiteFooter.astro'
+import SiteHeader from 'components/site/SiteHeader.astro'
+import 'styles/global.css'
+import outputs from '../../amplify_outputs.json'
+
+interface AlternateLink {
+  href: string
+  type: string
+}
+
+type LayoutWidth = 'narrow' | 'default' | 'wide' | 'full'
+type LayoutGutter = 'default' | 'none'
+type LayoutPad = 'none' | 'sm' | 'md' | 'lg'
+
+interface Props {
+  alternates?: AlternateLink[]
+  canonicalPath: string
+  description: string
+  footer?: boolean
+  gutter?: LayoutGutter | (string & {})
+  header?: boolean
+  image?: string
+  noindex?: boolean
+  ogType?: 'website' | 'article'
+  pad?: LayoutPad | (string & {})
+  // Sends a signed-out visitor to /signin before the page shows (public/auth-gate.js).
+  requireAuth?: boolean
+  title: string
+  width?: LayoutWidth
+}
+
+const {
+  alternates,
+  canonicalPath,
+  description,
+  footer = true,
+  gutter = 'default',
+  header = true,
+  image,
+  noindex,
+  ogType,
+  pad = 'sm',
+  requireAuth = false,
+  title,
+  width = 'default',
+} = Astro.props
+
+const WIDTH_CLASS: Record<LayoutWidth, string> = {
+  default: 'mx-auto max-w-3xl',
+  full: 'w-full',
+  narrow: 'mx-auto max-w-sm',
+  wide: 'mx-auto max-w-6xl',
+}
+const GUTTER_CLASS: Record<LayoutGutter, string> = {
+  default: 'px-2 sm:px-6',
+  none: '',
+}
+const PAD_CLASS: Record<LayoutPad, string> = {
+  lg: 'py-12',
+  md: 'py-8',
+  none: '',
+  sm: 'py-2 sm:py-4',
+}
+
+function resolveClass<Key extends string>(map: Record<Key, string>, value: string): string {
+  return value in map ? map[value as Key] : value
+}
+
+const mainClass = [
+  WIDTH_CLASS[width],
+  resolveClass(GUTTER_CLASS, gutter),
+  resolveClass(PAD_CLASS, pad),
+]
+  .filter(Boolean)
+  .join(' ')
+
+const bodyClass = 'min-h-dvh antialiased'
+---
+
+<!doctype html>
+<html
+  lang="en"
+  data-auth={requireAuth ? 'required' : undefined}
+  data-auth-client={requireAuth ? outputs.auth.user_pool_client_id : undefined}
+>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="generator" content={Astro.generator}>
+    <ThemeScript />
+    <script is:inline src="/auth-gate.js"></script>
+
+    <Seo
+      alternates={alternates}
+      canonicalPath={canonicalPath}
+      description={description}
+      image={image}
+      noindex={noindex}
+      ogType={ogType}
+      title={title}
+    />
+
+    <ClientRouter />
+
+    <slot name="head" />
+  </head>
+
+  <body class={bodyClass}>
+    <a
+      href="#main"
+      class="focus:bg-primary focus:text-primary-foreground sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-(--z-overlay) focus:rounded-md focus:px-3 focus:py-2 focus:text-sm"
+    >
+      Skip to content
+    </a>
+
+    {header ? <SiteHeader pathname={Astro.url.pathname} /> : null}
+
+    <main id="main" class={mainClass}>
+      <slot />
+    </main>
+
+    {footer ? <SiteFooter /> : null}
+  </body>
+</html>

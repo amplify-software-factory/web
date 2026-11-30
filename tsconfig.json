@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    // Bare-specifier aliases, matching the app repo and shadcn's components.json
+    // (web §8.2, §9.1) — never `@/`. Each maps a top-level name to its src/ folder.
+    "paths": {
+      "api/*": ["./src/api/*"],
+      "assets/*": ["./src/assets/*"],
+      "components/*": ["./src/components/*"],
+      "config/*": ["./src/config/*"],
+      "const/*": ["./src/const/*"],
+      "features/*": ["./src/features/*"],
+      "hooks/*": ["./src/hooks/*"],
+      "i18n/*": ["./src/i18n/*"],
+      "layouts/*": ["./src/layouts/*"],
+      "providers/*": ["./src/providers/*"],
+      "schema-types/*": ["./src/schema-types/*"],
+      "services/*": ["./src/services/*"],
+      "styles/*": ["./src/styles/*"],
+      "test/*": ["./src/test/*"],
+      "utils/*": ["./src/utils/*"]
+    }
+  },
+  "exclude": ["dist"],
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"]
+}

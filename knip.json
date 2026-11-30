@@ -1,0 +1,9 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["public/*.js"],
+  "ignore": [".kiro/**"],
+  "ignoreDependencies": ["@aws-amplify/data-schema"],
+  "ignoreIssues": {
+    "src/components/ui/*.tsx": ["exports", "types"]
+  }
+}

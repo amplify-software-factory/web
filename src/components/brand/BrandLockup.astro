@@ -1,0 +1,42 @@
+---
+import { projectConfig } from 'config/project-config'
+import { ROUTE } from 'const/routes'
+
+interface Props {
+  class?: string
+  href?: string
+}
+
+const { class: className, href = ROUTE.HOME } = Astro.props
+---
+
+<a
+  href={href}
+  aria-label={`${projectConfig.displayName}, home`}
+  class:list={[
+    'group/brand focus-ring flex min-h-11 min-w-11 shrink items-center justify-center gap-3 rounded-lg sm:min-h-0 sm:min-w-0 sm:justify-start',
+    className,
+  ]}
+>
+  <span
+    class="bg-foreground text-background flex size-10 shrink-0 items-center justify-center rounded-lg"
+  >
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="size-5">
+      <path
+        d="M4 15.5 8.5 4.5h3L16 15.5"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path d="M6 11.5h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
+  </span>
+
+  <span
+    aria-hidden="true"
+    class="font-heading text-body text-foreground hidden min-w-0 truncate leading-tight font-medium tracking-tight sm:inline"
+  >
+    {projectConfig.displayName}
+  </span>
+</a>

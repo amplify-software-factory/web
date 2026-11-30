@@ -1,0 +1,65 @@
+---
+// The framed page for every public auth form: a form panel (wordmark, theme and language switches, the form from
+// the default slot, the copyright) on the decorative backdrop. A product may add its own showcase beside the form.
+
+import BrandWordmark from 'components/brand/BrandWordmark.astro'
+import { LocaleToggle } from 'components/preferences/LocaleToggle'
+import { ThemeToggle } from 'components/preferences/ThemeToggle'
+import AuthBackdrop from 'components/site/AuthBackdrop.astro'
+import Skeleton from 'components/ui/Skeleton.astro'
+import { AuthCopyright } from 'features/auth/components/AuthCopyright'
+import Layout from 'layouts/BaseLayout.astro'
+
+interface Props {
+  canonicalPath: string
+  description: string
+  title: string
+}
+
+const { canonicalPath, description, title } = Astro.props
+---
+
+<Layout
+  canonicalPath={canonicalPath}
+  description={description}
+  footer={false}
+  gutter="none"
+  header={false}
+  noindex
+  pad="none"
+  title={title}
+  width="full"
+>
+  <div class="relative flex min-h-dvh items-center justify-center lg:p-6">
+    <AuthBackdrop />
+    <div
+      class="bg-card lg:border-border lg:shadow-frame relative grid min-h-dvh w-full overflow-hidden lg:h-[82.5vh] lg:min-h-176 lg:w-md lg:rounded-3xl lg:border"
+    >
+      <div class="flex flex-col overflow-y-auto px-6 py-6 sm:px-10 lg:py-5 xl:px-12">
+        <header class="flex items-center justify-between gap-4">
+          <BrandWordmark />
+          <div class="flex items-center gap-2">
+            <ThemeToggle client:only="react" shape="pill">
+              <div slot="fallback">
+                <Skeleton class="size-11 rounded-full sm:size-8" />
+              </div>
+            </ThemeToggle>
+            <LocaleToggle client:only="react" shape="pill">
+              <div slot="fallback">
+                <Skeleton class="h-11 w-28 rounded-full sm:h-8" />
+              </div>
+            </LocaleToggle>
+          </div>
+        </header>
+
+        <div class="flex flex-1 flex-col justify-center py-4">
+          <div class="mx-auto w-full max-w-85">
+            <slot />
+          </div>
+        </div>
+
+        <AuthCopyright client:only="react" />
+      </div>
+    </div>
+  </div>
+</Layout>

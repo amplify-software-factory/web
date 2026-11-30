@@ -1,0 +1,28 @@
+{
+  "access": {
+    "loadError": "We couldn't load your workspace setup. Try again."
+  },
+  "actions": {
+    "back": "Back",
+    "close": "Close",
+    "continue": "Continue",
+    "done": "Done",
+    "finishFailed": "Setup didn't finish. Try again.",
+    "openDashboard": "Open dashboard",
+    "skip": "Skip setup",
+    "skipFailed": "Setup didn't skip. Try again."
+  },
+  "brand": {
+    "subtitle": "Workspace setup"
+  },
+  "progress": {
+    "completed": "completed",
+    "label": "Setup progress",
+    "stepOf": "Step {{current}} of {{total}}"
+  },
+  "save": {
+    "failed": "Your last change didn't save. Check your connection and try again.",
+    "retry": "Retry",
+    "saving": "Saving…"
+  }
+}

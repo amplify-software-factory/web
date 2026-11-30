@@ -1,0 +1,43 @@
+{
+  "accountFallback": "Account",
+  "back": "Back",
+  "close": "Close",
+  "currentPage": "Current",
+  "forward": "Forward",
+  "groups": {
+    "overview": "Overview"
+  },
+  "logOut": "Log out",
+  "mainNavigation": "Main navigation",
+  "nav": {
+    "home": "Home",
+    "unread": "({{count}} unread)"
+  },
+  "noOrganization": {
+    "createOrganization": "Create an organization",
+    "description": "Your account isn't part of an organization right now. Create your own, or ask your team to invite the email you signed in with.",
+    "title": "You're not in an organization"
+  },
+  "notifications": "Notifications",
+  "notificationsUnread": "Notifications, {{count}} unread",
+  "openProfile": "Open your profile",
+  "pages": "Pages",
+  "preferences": "Language and theme",
+  "primaryNavigation": "Primary",
+  "profile": "Profile",
+  "recentPages": "Recent pages",
+  "skipToContent": "Skip to content",
+  "suspended": {
+    "description": "An admin of {{organization}} suspended your account, so you can't use {{productName}} for now. Ask them to reactivate it.",
+    "title": "Your access is suspended"
+  },
+  "switchToDarkTheme": "Switch to dark theme",
+  "switchToLightTheme": "Switch to light theme",
+  "tabs": {
+    "home": "Home",
+    "more": "More",
+    "notifications": "Notifications",
+    "settings": "Settings"
+  },
+  "toggleGroup": "Toggle {{group}}"
+}

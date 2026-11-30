@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "aliases": {
+    "components": "components",
+    "hooks": "hooks",
+    "lib": "utils",
+    "ui": "components/ui",
+    "utils": "utils/styles/cn"
+  },
+  "iconLibrary": "lucide",
+  "menuAccent": "subtle",
+  "menuColor": "default",
+  "registries": {},
+  "rsc": false,
+  "rtl": false,
+  "style": "radix-nova",
+  "tailwind": {
+    "baseColor": "neutral",
+    "config": "",
+    "css": "src/styles/global.css",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "tsx": true
+}

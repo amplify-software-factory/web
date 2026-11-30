@@ -1,0 +1,33 @@
+---
+// The framed page for Workspace setup (onboarding): the island from the default slot fills one frame
+// (header, scrolling body, footer), nearly full height with rounded corners and a shadow, on a plain page background. No app shell: onboarding runs before the dashboard.
+import Layout from 'layouts/BaseLayout.astro'
+
+interface Props {
+  canonicalPath: string
+  description: string
+  title: string
+}
+const { canonicalPath, description, title } = Astro.props
+---
+
+<Layout
+  canonicalPath={canonicalPath}
+  description={description}
+  footer={false}
+  gutter="none"
+  header={false}
+  noindex
+  pad="none"
+  requireAuth
+  title={title}
+  width="full"
+>
+  <div class="bg-secondary dark:bg-card flex h-dvh justify-center sm:p-2 lg:p-3">
+    <div
+      class="bg-background sm:border-border sm:shadow-frame flex h-full w-full max-w-7xl flex-col overflow-hidden sm:rounded-3xl sm:border"
+    >
+      <slot />
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,95 @@
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings:
+      "ss03" on,
+      "cv05" on;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior-y: none;
+  }
+
+  /* Native-feeling taps: no grey flash, no double-tap zoom delay. */
+  button,
+  a,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  /* Tailwind's preflight gives buttons the default arrow; a clickable control shows the hand, as links do. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  /* Press feedback on touch screens, for every control at once: nav rows, bottom tabs, header buttons, cards.
+     `transform` and `opacity`, so it composes with Tailwind's own `scale`/`translate` utilities and their
+     colour transitions. Inline text links are unaffected: a transform does not apply to inline boxes. iOS fires
+     `:active` only under a touch listener; React's root listener provides it inside islands. */
+  @media (hover: none) and (pointer: coarse) {
+    :where(a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"])) {
+      transition:
+        transform 120ms ease-out,
+        opacity 120ms ease-out;
+    }
+    :where(a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"])):active {
+      opacity: 0.7;
+      transform: scale(0.96);
+    }
+  }
+  @media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: reduce) {
+    :where(a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"])):active {
+      transform: none;
+    }
+  }
+
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Anchor links land below the sticky header rather than under it. */
+    scroll-padding-top: --spacing(20);
+  }
+
+  /* Headings take the heading family. Body and UI stay in Inter via `font-sans` on `html`. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+  }
+
+  /* 16px inputs below `lg` stop iOS from zooming on focus. */
+  @media (max-width: 1023px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  /* Browser surfaces carry the palette, not the UA defaults. Selection is a brand wash under dark text. */
+  ::selection {
+    background-color: color-mix(in oklch, var(--primary) 25%, transparent);
+    color: var(--foreground);
+  }
+
+  :root {
+    caret-color: var(--ring);
+  }
+
+  /* Respect the OS setting rather than animating regardless (web §10). */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

@@ -1,0 +1,310 @@
+---
+import { Avatar } from 'components/actor/Avatar'
+import DemoBand from 'components/demo/DemoBand.astro'
+import DemoSection from 'components/demo/DemoSection.astro'
+import EmptyState from 'components/demo/EmptyState.astro'
+import ErrorStatePanel from 'components/demo/ErrorStatePanel.astro'
+import { FormControlsDemo } from 'components/demo/FormControlsDemo'
+import FormSkeleton from 'components/feedback/FormSkeleton.astro'
+import { Loading } from 'components/feedback/Loading'
+import { Button } from 'components/ui/Button'
+import { InputBase } from 'components/ui/Input'
+import { Label } from 'components/ui/Label'
+import { SelectBase } from 'components/ui/Select'
+import { Separator } from 'components/ui/Separator'
+import { TextareaBase } from 'components/ui/Textarea'
+import { ROUTE } from 'const/routes'
+import Layout from 'layouts/BaseLayout.astro'
+
+const SWATCHES = [
+  { class: 'bg-background border border-border', label: 'background', text: 'text-foreground' },
+  { class: 'bg-foreground', label: 'foreground', text: 'text-background' },
+  { class: 'bg-primary', label: 'primary', text: 'text-primary-foreground' },
+  { class: 'bg-secondary', label: 'secondary', text: 'text-secondary-foreground' },
+  { class: 'bg-muted', label: 'muted', text: 'text-muted-foreground' },
+  { class: 'bg-accent', label: 'accent', text: 'text-accent-foreground' },
+  { class: 'bg-destructive', label: 'destructive', text: 'text-destructive-foreground' },
+  { class: 'bg-success', label: 'success', text: 'text-success-foreground' },
+] as const
+
+const BUTTON_VARIANTS = ['default', 'secondary', 'outline', 'ghost', 'link', 'destructive'] as const
+const BUTTON_SIZES = ['sm', 'default'] as const
+
+const AVATAR_HUES = [
+  'ada',
+  'ben',
+  'cleo',
+  'dev',
+  'evy',
+  'finn',
+  'gwen',
+  'hana',
+  'ivo',
+  'juno',
+  'kai',
+  'lux',
+] as const
+---
+
+<Layout
+  title="UI gallery"
+  description="Every owned design-system primitive in its variants and states."
+  canonicalPath={ROUTE.UI_DEMO}
+  noindex
+  width="wide"
+>
+  <div class="space-y-14">
+    <header>
+      <h1 class="text-title">UI gallery</h1>
+      <p class="text-body text-muted-foreground mt-2">
+        The components we own, in their states. The reference the next page is built against.
+      </p>
+    </header>
+
+    <DemoBand label="Foundations" />
+
+    <DemoSection
+      title="Typography"
+      note="Semantic levels — pick the role, not the pixels. text-title for a page/post title, text-heading for a section, text-body for paragraphs, and so on."
+    >
+      <div class="space-y-3">
+        <p class="text-display">Display — hero</p>
+        <p class="text-title">Title — page and post titles</p>
+        <p class="text-heading">Heading — section headings</p>
+        <p class="text-subheading">Subheading — card titles, sub-sections</p>
+        <p class="text-body">
+          Body — the paragraph reading default at 16px with a comfortable line height for running
+          text.
+        </p>
+        <p class="text-body-sm">Body small — denser or secondary body copy.</p>
+        <p class="text-label">Label — form labels and bylines.</p>
+        <p class="text-caption text-muted-foreground">Caption — timestamps, stats, footnotes.</p>
+      </div>
+    </DemoSection>
+
+    <DemoSection title="Palette">
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {SWATCHES.map((swatch) => (
+          <div
+            class:list={[
+              'flex h-20 flex-col justify-end rounded-lg p-2.5 text-xs',
+              swatch.class,
+              swatch.text,
+            ]}
+          >
+            {swatch.label}
+          </div>
+        ))}
+      </div>
+    </DemoSection>
+
+    <DemoBand label="Controls" />
+
+    <DemoSection title="Buttons">
+      <div class="space-y-6">
+        <div class="space-y-3">
+          <p class="text-muted-foreground text-body-sm">Variants</p>
+          <div class="flex flex-wrap items-center gap-3">
+            {BUTTON_VARIANTS.map((variant) => <Button variant={variant}>{variant}</Button>)}
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <p class="text-muted-foreground text-body-sm">Sizes</p>
+          <div class="flex flex-wrap items-center gap-3">
+            {BUTTON_SIZES.map((size) => <Button size={size}>{size}</Button>)}
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <p class="text-muted-foreground text-body-sm">States &amp; intent</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <Button intent="cta">CTA intent</Button>
+            <Button disabled>Disabled</Button>
+            <Button loading>Loading</Button>
+          </div>
+          <p class="text-muted-foreground text-caption">
+            Loading overlays a spinner and keeps the button's width — the real label stays in place,
+            invisible, so nothing beside it shifts. On a touchscreen every press dims and nudges (no
+            dead-click).
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <p class="text-muted-foreground text-body-sm">Width</p>
+          <div class="max-w-sm space-y-4">
+            <div class="space-y-2">
+              <p class="text-muted-foreground text-caption">
+                Default: content-width. Two actions in a row hug their own labels — right for
+                toolbars and inline actions.
+              </p>
+              <div class="flex items-center gap-2">
+                <Button variant="outline">Edit</Button>
+                <Button variant="outline">Delete</Button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <p class="text-muted-foreground text-caption">
+                <code>fullWidth</code>: stacked form CTAs fill the container, so they line up.
+              </p>
+              <div class="flex flex-col gap-2">
+                <Button fullWidth>Sign in</Button>
+                <Button fullWidth variant="outline">Continue with Google</Button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <p class="text-muted-foreground text-caption">
+                Equal pair: a <code>grid grid-cols-2</code> makes two buttons equal width regardless
+                of label — the layout does it, not the button.
+              </p>
+              <div class="grid grid-cols-2 gap-2">
+                <Button variant="outline">Cancel</Button>
+                <Button>Save</Button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <p class="text-muted-foreground text-body-sm">As a link (<code>asChild</code>)</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <Button asChild>
+              <a href={ROUTE.UI_DEMO}>A real anchor, styled as a button</a>
+            </Button>
+          </div>
+          <p class="text-muted-foreground text-caption">
+            A button that navigates is <code>asChild</code> wrapping an <code>&lt;a&gt;</code> —
+            never a
+            <code>&lt;button&gt;</code>
+            that routes on click. Right-click, new-tab and the screen-reader "link" role all come
+            for free.
+          </p>
+        </div>
+      </div>
+    </DemoSection>
+
+    <DemoSection title="Inputs — raw (Base)">
+      <p slot="note" class="text-body-sm text-muted-foreground">
+        The unbound <code>*Base</code> controls, for a search box or filter not wired to a form.
+        They carry no error slot by design — reach for the form-bound version below for a validated
+        error.
+        <code>SelectBase</code>
+        is a native <code>&lt;select&gt;</code> on purpose (its list and chevron are OS-drawn, so it
+        won't match the text controls pixel-for-pixel): it costs no hydration and is already
+        keyboard- and screen-reader-correct.
+      </p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="flex flex-col gap-1.5">
+          <Label>Text</Label>
+          <InputBase placeholder="Search posts…" />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <Label>Native select</Label>
+          <SelectBase>
+            <option>Question</option>
+            <option>Solution</option>
+          </SelectBase>
+        </div>
+        <div class="flex flex-col gap-1.5 sm:col-span-2">
+          <Label>Textarea</Label>
+          <TextareaBase placeholder="Grows as you type." />
+        </div>
+      </div>
+    </DemoSection>
+
+    <DemoSection title="Inputs — form-bound">
+      <p slot="note" class="text-body-sm text-muted-foreground">
+        The <code>Input</code>/<code>Select</code>/<code>Textarea</code>/<code>Checkbox</code>
+        most call sites use: label, error and <code>aria-invalid</code> wired from react-hook-form.
+        The right column shows the error state.
+      </p>
+      <FormControlsDemo client:only="react">
+        <div slot="fallback">
+          <FormSkeleton fields={4} />
+        </div>
+      </FormControlsDemo>
+
+      <div class="border-border flex items-center gap-3 border-t pt-4">
+        <div class="flex-1">
+          <InputBase placeholder="A field…" />
+        </div>
+        <Button>Button beside a field</Button>
+      </div>
+      <p class="text-muted-foreground text-caption">
+        Field and default button are both <code>h-10</code> with the same <code>rounded-md</code>,
+        so they line up exactly in a row.
+      </p>
+    </DemoSection>
+
+    <DemoSection title="Separator">
+      <div class="space-y-4">
+        <div>
+          <p class="text-muted-foreground text-body-sm">Horizontal (between sections)</p>
+          <Separator className="mt-2" />
+        </div>
+        <div>
+          <p class="text-muted-foreground text-body-sm">Labelled</p>
+          <Separator label="or" className="mt-2 tracking-wide uppercase" />
+        </div>
+        <div>
+          <p class="text-muted-foreground text-body-sm">Vertical (between inline items)</p>
+          <div class="mt-2 flex h-5 items-center gap-3 text-sm">
+            <span>Home</span>
+            <Separator orientation="vertical" />
+            <span>Profile</span>
+            <Separator orientation="vertical" />
+            <span>Settings</span>
+          </div>
+        </div>
+      </div>
+    </DemoSection>
+
+    <DemoBand label="Identity" />
+
+    <DemoSection title="Avatars">
+      <div class="space-y-6">
+        <div class="space-y-2">
+          <p class="text-muted-foreground text-body-sm">
+            The generated avatars: one fill from the avatar palette per handle, the same on every
+            render.
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            {AVATAR_HUES.map((handle) => <Avatar handle={handle} />)}
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-muted-foreground text-body-sm">Sizes — sm / md / lg / xl / 2xl</p>
+          <div class="flex flex-wrap items-end gap-4">
+            <Avatar handle="ada" size="sm" />
+            <Avatar handle="ada" size="md" />
+            <Avatar handle="ada" size="lg" />
+            <Avatar handle="ada" size="xl" />
+            <Avatar handle="ada" size="2xl" />
+          </div>
+        </div>
+      </div>
+    </DemoSection>
+
+    <DemoBand label="States & loading" />
+
+    <DemoSection
+      title="State panels"
+      note="Full-panel empty and error states — icon, title, description, a primary action (and an optional secondary). Recolour with the tone prop."
+    >
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <EmptyState />
+        <ErrorStatePanel />
+      </div>
+    </DemoSection>
+
+    <DemoSection
+      title="Inline loading"
+      note={'The inline "working…" text, for a spot with no layout to preview.'}
+    >
+      <Loading />
+    </DemoSection>
+  </div>
+</Layout>

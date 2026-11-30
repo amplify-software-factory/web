@@ -1,0 +1,45 @@
+---
+import { LocaleToggle } from 'components/preferences/LocaleToggle'
+import Skeleton from 'components/ui/Skeleton.astro'
+import { projectConfig } from 'config/project-config'
+import { ROUTE } from 'const/routes'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="border-foreground/8 bg-secondary mt-16 border-t">
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <div
+      class="text-muted-foreground flex flex-col items-center gap-y-3 text-center text-xs sm:flex-row sm:justify-between sm:text-left"
+    >
+      <p class="order-2 sm:order-1">&copy; {year}. {projectConfig.displayName}</p>
+      <nav aria-label="Footer" class="order-1 sm:order-2">
+        <ul class="flex items-center gap-6">
+          <li>
+            <a
+              href={ROUTE.TERMS}
+              class="hover:text-foreground focus-visible:outline-ring rounded-md focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              Terms
+            </a>
+          </li>
+          <li>
+            <a
+              href={ROUTE.PRIVACY}
+              class="hover:text-foreground focus-visible:outline-ring rounded-md focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              Privacy
+            </a>
+          </li>
+          <li>
+            <LocaleToggle client:only="react">
+              <div slot="fallback">
+                <Skeleton class="h-11 w-24 rounded-lg sm:h-8" />
+              </div>
+            </LocaleToggle>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>

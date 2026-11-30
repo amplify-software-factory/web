@@ -1,0 +1,163 @@
+---
+import { projectConfig } from 'config/project-config'
+import { ROUTE } from 'const/routes'
+import Layout from 'layouts/BaseLayout.astro'
+
+// WARNING: not wired into the consent ledger yet; config/legal-config.ts holds placeholder hashes (see there).
+const effectiveDate = 'September 23, 2026'
+const contactEmail = projectConfig.contactEmail
+---
+
+<Layout
+  title="Terms of Use"
+  description={`The terms that govern your use of ${projectConfig.displayName}.`}
+  canonicalPath={ROUTE.TERMS}
+>
+  <article class="max-w-prose">
+    <h1 class="text-title">Terms of Use</h1>
+    <p class="text-muted-foreground mt-2 text-sm">Effective {effectiveDate}</p>
+
+    <p class="mt-6 leading-relaxed">
+      Welcome to {projectConfig.displayName}. These Terms of Use (the <strong>Terms</strong>) form a
+      binding agreement between you and {projectConfig.displayName} (<strong>we</strong>,
+      <strong>us</strong>, or
+      <strong>our</strong>) governing your access to and use of our website, applications, and
+      related services (together, the <strong>Service</strong>). By accessing or using the Service,
+      you agree to these Terms. If you do not agree, do not use the Service.
+    </p>
+
+    <h2 class="text-heading mt-8">1. Who may use the Service</h2>
+    <p class="mt-3 leading-relaxed">
+      Anyone may read and search public content without an account. To post, comment, or vote you
+      must create an account and be a verified adult who can form a binding contract under
+      applicable law. Everyone participating on {projectConfig.displayName} is a verified adult. You
+      are responsible for keeping your account credentials secure and for all activity that occurs
+      under your account.
+    </p>
+
+    <h2 class="text-heading mt-8">2. Accounts</h2>
+    <p class="mt-3 leading-relaxed">
+      You are responsible for everything done through your account, including every post, comment,
+      and vote. You must not impersonate any person or entity or misrepresent who is behind an
+      account.
+    </p>
+
+    <h2 class="text-heading mt-8">3. Your content</h2>
+    <p class="mt-3 leading-relaxed">
+      You retain ownership of the content you submit to the Service (<strong>Your Content</strong>).
+      By submitting Your Content, you grant us a worldwide, non-exclusive, royalty-free,
+      transferable, and sublicensable license to host, store, reproduce, adapt, publish, translate,
+      distribute, and display Your Content in connection with operating, promoting, and improving
+      the Service, including making it available in machine-readable formats to programs and other
+      readers. You represent that you own or have the necessary rights to Your Content and that it
+      does not infringe the rights of others. This license continues for content that has been
+      shared with others or that we are required to retain, even after you delete it or close your
+      account.
+    </p>
+
+    <h2 class="text-heading mt-8">4. Acceptable use</h2>
+    <p class="mt-3 leading-relaxed">You agree not to use the Service to:</p>
+    <ul class="mt-3 list-disc space-y-1.5 pl-6 leading-relaxed">
+      <li>
+        post content that is unlawful, defamatory, fraudulent, harassing, hateful, or that incites
+        violence;
+      </li>
+      <li>infringe intellectual property, privacy, or other rights of any person or entity;</li>
+      <li>
+        upload malware, or attempt to disrupt, overload, or gain unauthorized access to the Service;
+      </li>
+      <li>
+        scrape, harvest, or collect data other than through interfaces we provide for that purpose;
+      </li>
+      <li>
+        post spam, manipulate votes or rankings, or engage in coordinated inauthentic behavior;
+      </li>
+      <li>misrepresent the source of content, or use the Service to deceive or defraud others.</li>
+    </ul>
+    <p class="mt-3 leading-relaxed">
+      We may remove content and suspend or terminate accounts that violate these Terms, at our
+      discretion and without notice where appropriate.
+    </p>
+
+    <h2 class="text-heading mt-8">5. Content from others</h2>
+    <p class="mt-3 leading-relaxed">
+      The Service displays content created by other users. We do not endorse, verify, or guarantee
+      the accuracy, completeness, or reliability of any content, and you rely on it at your own
+      risk. Nothing on the Service is professional advice, and you should not treat it as a
+      substitute for advice from a qualified professional.
+    </p>
+
+    <h2 class="text-heading mt-8">6. Our intellectual property</h2>
+    <p class="mt-3 leading-relaxed">
+      The Service itself — including its software, design, logos, and trademarks — is owned by us or
+      our licensors and is protected by law. We grant you a limited, revocable, non-transferable
+      license to use the Service for its intended purpose. You may not copy, modify, or create
+      derivative works of the Service except as permitted by these Terms or applicable law.
+    </p>
+
+    <h2 class="text-heading mt-8">7. Disclaimer of warranties</h2>
+    <p class="mt-3 leading-relaxed">
+      The Service is provided <strong>"as is"</strong> and <strong>"as available"</strong>, without
+      warranties of any kind, whether express, implied, or statutory, including any implied
+      warranties of merchantability, fitness for a particular purpose, and non-infringement. We do
+      not warrant that the Service will be uninterrupted, secure, error-free, or that any content is
+      accurate. Some jurisdictions do not allow certain warranty exclusions, so parts of this
+      section may not apply to you.
+    </p>
+
+    <h2 class="text-heading mt-8">8. Limitation of liability</h2>
+    <p class="mt-3 leading-relaxed">
+      To the maximum extent permitted by law, we and our affiliates, officers, employees, and agents
+      will not be liable for any indirect, incidental, special, consequential, or punitive damages,
+      or for any loss of profits, data, goodwill, or other intangible losses, arising out of or
+      relating to your use of the Service. Our total liability for any claim relating to the Service
+      will not exceed the greater of the amount you paid us in the twelve months before the claim or
+      one hundred US dollars (USD 100). Nothing in these Terms limits liability that cannot be
+      limited under applicable law.
+    </p>
+
+    <h2 class="text-heading mt-8">9. Indemnification</h2>
+    <p class="mt-3 leading-relaxed">
+      You agree to indemnify and hold us harmless from any claims, damages, losses, and expenses
+      (including reasonable legal fees) arising out of Your Content, your use of the Service, your
+      violation of these Terms, or your violation of any law or the rights of a third party.
+    </p>
+
+    <h2 class="text-heading mt-8">10. Suspension and termination</h2>
+    <p class="mt-3 leading-relaxed">
+      You may stop using the Service and close your account at any time. We may suspend or terminate
+      your access if you breach these Terms, if we are required to by law, or to protect the Service
+      or its users. Sections that by their nature should survive termination — including content
+      license terms already granted, disclaimers, limitation of liability, and indemnification —
+      will continue to apply.
+    </p>
+
+    <h2 class="text-heading mt-8">11. Changes to the Service and these Terms</h2>
+    <p class="mt-3 leading-relaxed">
+      We may modify or discontinue the Service, or update these Terms, from time to time. When we
+      make a material change to these Terms, we will update the effective date above and, where
+      appropriate, notify you. Your continued use of the Service after a change takes effect means
+      you accept the updated Terms.
+    </p>
+
+    <h2 class="text-heading mt-8">12. Governing law and disputes</h2>
+    <p class="mt-3 leading-relaxed">
+      These Terms are governed by the laws of the People's Republic of China, without regard to its
+      conflict-of-laws rules. Any dispute arising out of or relating to these Terms or the Service
+      will be submitted to the competent people's court in Shanghai, China, and you consent to that
+      venue, to the extent permitted by applicable law.
+    </p>
+
+    <h2 class="text-heading mt-8">13. Contact</h2>
+    <p class="mt-3 leading-relaxed">
+      Questions about these Terms can be sent to{' '}
+      <a
+        class="hover:text-primary font-medium underline underline-offset-4"
+        href={`mailto:${contactEmail}`}
+      >
+        {contactEmail}
+      </a
+      >.
+    </p>
+  </article>
+</Layout>

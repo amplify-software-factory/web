@@ -1,0 +1,28 @@
+{
+  "access": {
+    "loadError": "无法加载工作区设置，请重试。"
+  },
+  "actions": {
+    "back": "上一步",
+    "close": "关闭",
+    "continue": "继续",
+    "done": "完成",
+    "finishFailed": "设置未能完成，请重试。",
+    "openDashboard": "进入仪表盘",
+    "skip": "跳过设置",
+    "skipFailed": "未能跳过设置，请重试。"
+  },
+  "brand": {
+    "subtitle": "工作区设置"
+  },
+  "progress": {
+    "completed": "已完成",
+    "label": "设置进度",
+    "stepOf": "第 {{current}} 步，共 {{total}} 步"
+  },
+  "save": {
+    "failed": "刚才的修改未能保存，请检查网络后重试。",
+    "retry": "重试",
+    "saving": "保存中…"
+  }
+}

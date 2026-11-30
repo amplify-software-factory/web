@@ -1,0 +1,75 @@
+---
+import Button from 'components/ui/Button.astro'
+import { STATE_TONE, type StateTone } from 'const/state-tone'
+
+interface Action {
+  href?: string
+  label: string
+}
+
+interface Props {
+  class?: string
+  description?: string
+  primaryAction?: Action
+  secondaryAction?: Action
+  title?: string
+  tone?: StateTone
+}
+
+const {
+  class: className,
+  description = 'There is nothing to show here yet. When something is added, it will appear in this space.',
+  primaryAction = { label: 'Refresh' },
+  secondaryAction,
+  title = 'Nothing here yet',
+  tone = 'primary',
+} = Astro.props
+
+const toneClasses = STATE_TONE[tone]
+---
+
+<div
+  class:list={[
+    'flex flex-col items-center rounded-xl border px-6 py-20 text-center sm:py-28',
+    toneClasses.surface,
+    className,
+  ]}
+>
+  <span
+    class:list={[
+      'flex size-12 items-center justify-center rounded-full',
+      toneClasses.iconBg,
+      toneClasses.iconText,
+    ]}
+  >
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="size-6">
+      <path
+        d="M4 13 6 5a2 2 0 0 1 2-1.5h8A2 2 0 0 1 18 5l2 8"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M4 13h4a2 2 0 0 1 2 2 2 2 0 0 0 4 0 2 2 0 0 1 2-2h4v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </span>
+
+  <h4 class="text-title text-foreground mt-6 max-w-2xl">{title}</h4>
+  <p class="text-body text-muted-foreground mt-6 max-w-xl text-balance">{description}</p>
+
+  {primaryAction || secondaryAction ? (
+    <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+      {secondaryAction ? (
+        <Button href={secondaryAction.href} variant="ghost">
+          {secondaryAction.label}
+        </Button>
+      ) : null}
+      {primaryAction ? <Button href={primaryAction.href}>{primaryAction.label}</Button> : null}
+    </div>
+  ) : null}
+</div>
