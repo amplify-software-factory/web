@@ -97,6 +97,10 @@ Rules and naming: [CONTRIBUTING.md](CONTRIBUTING.md) and the coding standards in
 
 ## Start a new project from this repo
 
+`npx create-amplify-software-factory <folder>` does steps 1 and 2, and the name in `DESIGN.md`, for this repo and
+the other template layers (backend, platform-config, .kiro) at once, and commits the result. The steps below are
+the same work by hand.
+
 1. Clone it and keep its history, so template updates merge cleanly later:
    `git clone git@github.com:amplify-software-factory/web.git web`, then `git remote rename origin template`.
 2. Change `src/config/project-config.ts` (name, domain, site origins, GitHub organization, storage prefix), the one
