@@ -3,8 +3,14 @@
 customHeaders:
   - pattern: "**/*"
     headers:
+      # Camera, location and microphone are unused; `payment` stays allowed for Stripe.
+      - key: "Permissions-Policy"
+        value: "camera=(), geolocation=(), microphone=()"
       - key: "Referrer-Policy"
         value: "strict-origin-when-cross-origin"
+      # No includeSubDomains or preload: a fork's other subdomains may not serve HTTPS, and preload is hard to undo.
+      - key: "Strict-Transport-Security"
+        value: "max-age=31536000"
       - key: "X-Content-Type-Options"
         value: "nosniff"
       - key: "X-Frame-Options"
