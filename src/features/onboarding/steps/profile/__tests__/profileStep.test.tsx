@@ -59,20 +59,20 @@ beforeEach(() => {
 
 describe('the Profile step', () => {
   it('shows the saved name and website', async () => {
-    renderFlow({ ...PROFILE, companyName: 'Sampleco Ltd', websiteUrl: 'example.com' })
+    renderFlow({ ...PROFILE, companyName: 'Example Ltd', websiteUrl: 'example.com' })
     expect(
       await screen.findByRole('heading', { level: 1, name: i18next.t('onboardingProfile.title') }),
     ).toBeTruthy()
-    expect(field('onboardingProfile.name.label')).toHaveProperty('value', 'Sampleco Ltd')
+    expect(field('onboardingProfile.name.label')).toHaveProperty('value', 'Example Ltd')
     expect(field('onboardingProfile.website.label')).toHaveProperty('value', 'example.com')
   })
 
   it('saves a typed name after the pause, with the step during setup', async () => {
     renderFlow()
-    fireEvent.change(field('onboardingProfile.name.label'), { target: { value: 'Sampleco Ltd' } })
+    fireEvent.change(field('onboardingProfile.name.label'), { target: { value: 'Example Ltd' } })
     await waitFor(() =>
       expect(mockedSave).toHaveBeenCalledWith({
-        name: 'Sampleco Ltd',
+        name: 'Example Ltd',
         onboardingStep: 'PROFILE',
         organizationId: 'org-1',
         websiteUrl: '',

@@ -2,7 +2,7 @@
   "name": {
     "cannotRemove": "已保存的组织名称不能删除。请输入您想使用的名称。",
     "label": "组织名称",
-    "placeholder": "Sampleco 有限公司",
+    "placeholder": "Example 有限公司",
     "reserved": "该名称已被保留，请换一个名称。"
   },
   "step": "资料",

@@ -2,7 +2,7 @@
   "name": {
     "cannotRemove": "A saved organization name can't be removed. Type the name you want to use instead.",
     "label": "Organization name",
-    "placeholder": "Sampleco Ltd",
+    "placeholder": "Example Ltd",
     "reserved": "That name is reserved. Please choose another one."
   },
   "step": "Profile",
