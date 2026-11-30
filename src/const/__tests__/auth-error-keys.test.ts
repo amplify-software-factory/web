@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { AUTH_ERROR_KEYS } from 'const/auth-error-keys'
 import { i18next } from 'providers/i18n-config'
 import { describe, expect, it } from 'vitest'

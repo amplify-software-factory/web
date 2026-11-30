@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { listOrganizationMembers } from 'api/organization-member-api'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 

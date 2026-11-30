@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { changePasswordSchema } from 'features/settings/utils/changePasswordSchema'
 import { describe, expect, it } from 'vitest'
 

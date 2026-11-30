@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { BackendError } from 'api/backend-error'
 import { ensureOnboardingOrganization } from 'features/onboarding/utils/ensureOnboardingOrganization'
 import { describe, expect, it, vi } from 'vitest'

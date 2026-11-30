@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { parseUploadError } from 'api/upload-error'
 import { describe, expect, it } from 'vitest'
 

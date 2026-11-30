@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { parseNextPath } from 'utils/navigation/parseNextPath'
 import { describe, expect, it } from 'vitest'
 

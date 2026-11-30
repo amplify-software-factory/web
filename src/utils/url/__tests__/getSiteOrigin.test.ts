@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { getSiteOrigin } from 'utils/url/getSiteOrigin'
 import { describe, expect, it } from 'vitest'
 

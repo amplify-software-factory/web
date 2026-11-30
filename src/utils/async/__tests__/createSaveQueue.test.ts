@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { createSaveQueue, type SaveStatus } from 'utils/async/createSaveQueue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

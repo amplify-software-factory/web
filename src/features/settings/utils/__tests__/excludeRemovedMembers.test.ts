@@ -1,3 +1,4 @@
+// @vitest-environment node
 import type { OrganizationMember } from 'api/organization-member-api'
 import { excludeRemovedMembers } from 'features/settings/utils/excludeRemovedMembers'
 import { describe, expect, it } from 'vitest'

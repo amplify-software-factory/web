@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { resolveOnboardingAccess } from 'features/onboarding/utils/onboardingAccess'
 import { describe, expect, it } from 'vitest'
 

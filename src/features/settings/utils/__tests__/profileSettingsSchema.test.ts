@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { profileSettingsSchema } from 'features/settings/utils/profileSettingsSchema'
 import { describe, expect, it } from 'vitest'
 

@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { AVATAR_BACKGROUNDS } from 'const/avatar'
 import { getAvatarBackgroundClass } from 'utils/avatar/getAvatarBackgroundClass'
 import { describe, expect, it } from 'vitest'

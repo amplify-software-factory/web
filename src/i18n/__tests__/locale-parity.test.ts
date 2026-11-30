@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { i18next } from 'providers/i18n-config'
 import { expect, it } from 'vitest'
 

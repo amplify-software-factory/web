@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { getAssetUrl } from 'utils/assets/getAssetUrl'
 import { describe, expect, it, vi } from 'vitest'
 

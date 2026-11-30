@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { getAvatarInitial } from 'utils/avatar/getAvatarInitial'
 import { describe, expect, it } from 'vitest'
 

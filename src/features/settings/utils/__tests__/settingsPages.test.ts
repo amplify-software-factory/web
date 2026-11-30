@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { ROUTE } from 'const/routes'
 import { canOpenSettingsPage, findSettingsPage } from 'features/settings/utils/settingsPages'
 import { describe, expect, it } from 'vitest'

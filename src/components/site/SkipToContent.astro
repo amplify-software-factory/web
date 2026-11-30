@@ -1,0 +1,14 @@
+---
+import en from 'i18n/locales/en/shell.json'
+import zhCn from 'i18n/locales/zh-CN/shell.json'
+// Static, so the link works before any island loads. Both labels ship; public/locale-init.js sets <html lang>
+// before first paint, and CSS shows the matching one.
+---
+
+<a
+  href="#main"
+  class="focus:bg-primary focus:text-label focus:text-primary-foreground sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-(--z-overlay) focus:rounded-md focus:px-3 focus:py-2"
+>
+  <span class="hidden [:root:lang(en)_&]:inline" lang="en">{en.skipToContent}</span>
+  <span class="hidden [:root:lang(zh-CN)_&]:inline" lang="zh-CN">{zhCn.skipToContent}</span>
+</a>

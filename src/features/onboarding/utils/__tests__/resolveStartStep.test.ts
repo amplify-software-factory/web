@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { resolveStartStep } from 'features/onboarding/utils/resolveStartStep'
 import { ONBOARDING_STEPS } from 'schema-types/enum-values'
 import { describe, expect, it } from 'vitest'

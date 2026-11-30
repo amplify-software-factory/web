@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { cn } from 'utils/styles/cn'
 import { describe, expect, it } from 'vitest'
 

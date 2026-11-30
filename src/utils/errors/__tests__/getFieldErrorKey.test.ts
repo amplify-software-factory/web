@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { getFieldErrorKey } from 'utils/errors/getFieldErrorKey'
 import { describe, expect, it } from 'vitest'
 

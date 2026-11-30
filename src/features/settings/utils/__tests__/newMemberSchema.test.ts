@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { newMemberSchema } from 'features/settings/utils/newMemberSchema'
 import { describe, expect, it } from 'vitest'
 

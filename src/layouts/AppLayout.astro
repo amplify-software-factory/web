@@ -8,7 +8,7 @@ import { Sidebar } from 'components/app-shell/Sidebar'
 import { SuspendedNotice } from 'components/app-shell/SuspendedNotice'
 import ThemeScript from 'components/preferences/ThemeScript.astro'
 import Seo from 'components/site/Seo.astro'
-import { SkipToContent } from 'components/site/SkipToContent'
+import SkipToContent from 'components/site/SkipToContent.astro'
 import Skeleton from 'components/ui/Skeleton.astro'
 import 'styles/global.css'
 import outputs from '../../amplify_outputs.json'
@@ -43,7 +43,7 @@ const pathname = Astro.url.pathname
     <AuthGuard client:only="react" />
     <SuspendedNotice client:only="react" />
     <NoOrganizationNotice client:only="react" />
-    <SkipToContent client:only="react" />
+    <SkipToContent />
     <div class="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
       <Sidebar client:only="react" pathname={pathname} transition:persist="app-sidebar">
         <div

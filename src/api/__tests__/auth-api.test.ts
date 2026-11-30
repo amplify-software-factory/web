@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { resolveExistingAccount, signIn } from 'api/auth-api'
 import { AuthError } from 'api/auth-error'
 import * as amplify from 'aws-amplify/auth'

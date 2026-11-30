@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { emailCodeSchema } from 'features/auth/utils/emailCodeSchema'
 import { describe, expect, it } from 'vitest'
 

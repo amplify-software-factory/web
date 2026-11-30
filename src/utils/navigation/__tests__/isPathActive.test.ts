@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { isPathActive } from 'utils/navigation/isPathActive'
 import { describe, expect, it } from 'vitest'
 

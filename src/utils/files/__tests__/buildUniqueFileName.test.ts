@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { buildUniqueFileName } from 'utils/files/buildUniqueFileName'
 import { describe, expect, it } from 'vitest'
 

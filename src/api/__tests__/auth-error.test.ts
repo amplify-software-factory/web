@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { AuthError, authErrorCodeOf, toAuthError } from 'api/auth-error'
 import { logger } from 'services/logger'
 import { beforeEach, describe, expect, it, vi } from 'vitest'

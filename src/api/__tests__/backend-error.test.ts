@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { BackendError, backendErrorCodeOf, throwError } from 'api/backend-error'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 

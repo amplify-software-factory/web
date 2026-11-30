@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { formatRelativeTime } from 'utils/format/formatRelativeTime'
 import { describe, expect, it } from 'vitest'
 

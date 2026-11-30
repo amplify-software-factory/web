@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { signInSchema } from 'features/auth/utils/signInSchema'
 import { describe, expect, it } from 'vitest'
 

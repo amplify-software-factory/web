@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { forgotPasswordSchema } from 'features/auth/utils/forgotPasswordSchema'
 import { describe, expect, it } from 'vitest'
 
